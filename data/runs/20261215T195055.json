@@ -1,0 +1,55 @@
+{
+  "run_id": "20261215T195055",
+  "comando": "atualizar",
+  "inicio": "2026-12-15T18:55:17",
+  "coleta": {
+    "coletadas": [],
+    "puladas": [],
+    "falhas": [
+      "0351_2025",
+      "0378_2025",
+      "0118_2025",
+      "0621_2025",
+      "0622_2025",
+      "0632_2025",
+      "0644_2025",
+      "0645_2025",
+      "0652_2025",
+      "0654_2025",
+      "0655_2025",
+      "0656_2025",
+      "0775_2025",
+      "0776_2025"
+    ],
+    "erros": {
+      "0351_2025": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\nCall log:\n  - navigating to \"https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\", waiting until \"domcontentloaded\"\n",
+      "0378_2025": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\nCall log:\n  - navigating to \"https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\", waiting until \"domcontentloaded\"\n",
+      "0118_2025": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\nCall log:\n  - navigating to \"https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\", waiting until \"domcontentloaded\"\n",
+      "0621_2025": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\nCall log:\n  - navigating to \"https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\", waiting until \"domcontentloaded\"\n",
+      "0622_2025": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\nCall log:\n  - navigating to \"https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\", waiting until \"domcontentloaded\"\n",
+      "0632_2025": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\nCall log:\n  - navigating to \"https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\", waiting until \"domcontentloaded\"\n",
+      "0644_2025": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\nCall log:\n  - navigating to \"https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\", waiting until \"domcontentloaded\"\n",
+      "0645_2025": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\nCall log:\n  - navigating to \"https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\", waiting until \"domcontentloaded\"\n",
+      "0652_2025": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\nCall log:\n  - navigating to \"https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\", waiting until \"domcontentloaded\"\n",
+      "0654_2025": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\nCall log:\n  - navigating to \"https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\", waiting until \"domcontentloaded\"\n",
+      "0655_2025": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\nCall log:\n  - navigating to \"https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\", waiting until \"domcontentloaded\"\n",
+      "0656_2025": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\nCall log:\n  - navigating to \"https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\", waiting until \"domcontentloaded\"\n",
+      "0775_2025": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\nCall log:\n  - navigating to \"https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\", waiting until \"domcontentloaded\"\n",
+      "0776_2025": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\nCall log:\n  - navigating to \"https://www2.susep.gov.br/menuestatistica/ses/principal.aspx\", waiting until \"domcontentloaded\"\n"
+    }
+  },
+  "processamento": {
+    "aprovado": true,
+    "publicado": false,
+    "motivo": "base identica ao snapshot vigente",
+    "snapshot": "20261120T185656",
+    "diff": {
+      "linhas_alteradas": 0,
+      "linhas_novas": 0,
+      "linhas_removidas": 0,
+      "delta_premio_ganho_por_lob": {}
+    }
+  },
+  "fim": "2026-12-15T19:50:55",
+  "sucesso": false
+}
