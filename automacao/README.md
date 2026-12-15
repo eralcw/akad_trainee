@@ -91,3 +91,15 @@ por_lob_ano = agregar(base, ["lob", "ano"])   # soma antes de dividir
 ## Risco de firewall no GitHub Actions
 
 Se o SES bloquear o modo headless no runner, a coleta precisa rodar localmente com navegador visivel (sem `--headless`). A apresentacao nao depende disso: o `data/raw` e o snapshot ja versionados continuam validos.
+
+## Coleta pelo GitHub Actions: runner proprio
+
+O SES recusa conexoes vindas dos IPs de datacenter do GitHub (`ERR_CONNECTION_TIMED_OUT`). Para a coleta
+rodar pelo botao do app e aparecer na aba Actions, use um runner self-hosted no seu PC:
+
+1. No repositorio: Settings > Actions > Runners > New self-hosted runner > Windows x64. Copie os comandos da tela.
+2. No PC, rode o `config.cmd` com o token mostrado (ele expira em 1 hora) e inicie o runner (`run.cmd` ou instale como servico).
+3. Em Settings > Secrets and variables > Actions > Variables, crie `SES_RUNNER` = `self-hosted`.
+4. O workflow passa a rodar no seu PC; o botao do app continua igual. O passo "Diagnostico de rede" mostra no log se o SES respondeu.
+
+Para voltar ao runner gratuito do GitHub, apague a variavel `SES_RUNNER`.

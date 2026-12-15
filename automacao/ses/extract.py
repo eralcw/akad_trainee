@@ -163,8 +163,20 @@ class BloqueioSES(RuntimeError):
     """
 
 
+_ERROS_REDE = ("ERR_CONNECTION", "ERR_NAME", "ERR_NETWORK", "ERR_TIMED_OUT", "ERR_PROXY",
+               "ERR_ADDRESS", "ERR_SSL", "Timeout ")
+
+
 def abrir_consulta(page, cfg: Config) -> None:
-    resp = page.goto(cfg.url, wait_until="domcontentloaded", timeout=90000)
+    try:
+        resp = page.goto(cfg.url, wait_until="domcontentloaded", timeout=30000)
+    except Exception as e:
+        msg = str(e)
+        if any(k in msg for k in _ERROS_REDE) or "Timeout" in type(e).__name__:
+            raise BloqueioSES(
+                f"nao foi possivel conectar ao SES ({msg.splitlines()[0][:160]})"
+            ) from e
+        raise
     page.wait_for_timeout(1500)
     titulo = _normalizar(page.title() or "")
     if (resp is not None and resp.status >= 400) or "blocked" in titulo:
@@ -443,6 +455,13 @@ def extrair(
                 except Exception as e:
                     ultimo_erro = str(e)
                     log(f"  falhou: {e}")
+                    if any(k in str(e) for k in _ERROS_REDE) or "Timeout" in type(e).__name__:
+                        log("  sem resposta do SES; interrompo a coleta para nao insistir.")
+                        resumo["falhas"].append(c.chave)
+                        resumo["erros"][c.chave] = ultimo_erro
+                        resumo["bloqueio"] = ultimo_erro
+                        browser.close()
+                        return resumo
                     time.sleep(min(60, 5 * t * t))
             else:
                 registrar(cfg, {

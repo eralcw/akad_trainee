@@ -41,7 +41,11 @@ concurrency:
 
 jobs:
   atualizar:
-    runs-on: ubuntu-latest
+    # Por padrao roda no runner gratuito do GitHub (ubuntu-latest).
+    # Se o SES bloquear o IP do GitHub, defina a variavel do repositorio
+    # SES_RUNNER = self-hosted para usar o runner instalado no seu PC.
+    runs-on: ${{ vars.SES_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -52,9 +56,23 @@ jobs:
           cache-dependency-path: automacao/requirements.txt
 
       - name: Instalar dependencias
+        shell: bash
         run: |
           pip install -r automacao/requirements.txt
-          playwright install --with-deps chromium
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            playwright install --with-deps chromium
+          else
+            playwright install chromium
+          fi
+
+      - name: Diagnostico de rede ate o SES
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "runner: $RUNNER_OS / $RUNNER_NAME"
+          curl -sS -o /dev/null --max-time 20 -w "SES respondeu HTTP %{http_code} em %{time_total}s\n" \
+            https://www2.susep.gov.br/menuestatistica/ses/principal.aspx \
+            || echo "SES nao respondeu a partir deste runner (timeout ou bloqueio de rede)"
 
       - name: Testes offline
         working-directory: automacao

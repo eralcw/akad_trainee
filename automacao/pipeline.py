@@ -273,12 +273,18 @@ def main() -> int:
                   f"{len(coleta['falhas'])} falhas.")
             if coleta["falhas"]:
                 sucesso = False
+                if coleta.get("bloqueio"):
+                    print("  aviso: o SES nao respondeu; a coleta foi interrompida e a base vigente segue valida.")
 
         if args.cmd in ("processar", "atualizar"):
             proc = cmd_processar(cfg)
             relatorio.update(proc)
             if not proc["processamento"]["aprovado"]:
                 sucesso = False
+            elif args.cmd == "atualizar" and not sucesso:
+                # coleta falhou, mas o contrato aprovou a base existente: o run nao precisa ficar vermelho
+                print("  aviso: coleta incompleta, mas a base vigente foi validada; nada perdido.")
+                sucesso = True
 
     relatorio["fim"] = datetime.now().isoformat(timespec="seconds")
     relatorio["sucesso"] = sucesso
