@@ -73,8 +73,8 @@ jobs:
           URL="https://www2.susep.gov.br/menuestatistica/ses/principal.aspx"
           echo "--- DNS ---"
           (getent hosts www2.susep.gov.br || nslookup www2.susep.gov.br || true) | head -5
-          echo "--- teste padrao (IA automatica) ---"
-          curl -sS -o /dev/null --max-time 20 -w "HTTP %{http_code} em %{time_total}s\n" "$URL" \
+          echo "--- teste padrao${SES_PROXY:+ via proxy} ---"
+          curl ${SES_PROXY:+-x "$SES_PROXY"} -sS -o /dev/null --max-time 20 -w "HTTP %{http_code} em %{time_total}s\n" "$URL" \
             || echo "falhou: timeout ou bloqueio de rede"
           echo "--- forca IPv4 ---"
           curl -4 -sS -o /dev/null --max-time 20 -w "HTTP %{http_code} em %{time_total}s\n" "$URL" \
@@ -102,6 +102,7 @@ jobs:
           PERIODO_FIM: ${{ inputs.periodo_fim }}
           COLETAR: ${{ inputs.coletar }}
           FORCAR: ${{ inputs.forcar }}
+          SES_PROXY: ${{ vars.SES_PROXY }}
         run: |
           set -euo pipefail
           run() {

@@ -12,6 +12,7 @@ Nada aqui e necessario para reconstruir a base: ver `pipeline.py processar`.
 from __future__ import annotations
 
 import json
+import os
 import platform
 import re
 import time
@@ -416,7 +417,12 @@ def extrair(
     pausa = cfg.atualizacao["pausa_entre_consultas_s"]
 
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=headless)
+        proxy = os.environ.get("SES_PROXY", "").strip()
+        if proxy:
+            log(f"usando proxy para o SES: {proxy.split('@')[-1]}")
+            browser = pw.chromium.launch(headless=headless, proxy={"server": proxy})
+        else:
+            browser = pw.chromium.launch(headless=headless)
         ctx = browser.new_context(
             ignore_https_errors=True,
             accept_downloads=True,
