@@ -70,9 +70,21 @@ jobs:
         shell: bash
         run: |
           echo "runner: $RUNNER_OS / $RUNNER_NAME"
-          curl -sS -o /dev/null --max-time 20 -w "SES respondeu HTTP %{http_code} em %{time_total}s\n" \
-            https://www2.susep.gov.br/menuestatistica/ses/principal.aspx \
-            || echo "SES nao respondeu a partir deste runner (timeout ou bloqueio de rede)"
+          URL="https://www2.susep.gov.br/menuestatistica/ses/principal.aspx"
+          echo "--- DNS ---"
+          (getent hosts www2.susep.gov.br || nslookup www2.susep.gov.br || true) | head -5
+          echo "--- teste padrao (IA automatica) ---"
+          curl -sS -o /dev/null --max-time 20 -w "HTTP %{http_code} em %{time_total}s\n" "$URL" \
+            || echo "falhou: timeout ou bloqueio de rede"
+          echo "--- forca IPv4 ---"
+          curl -4 -sS -o /dev/null --max-time 20 -w "HTTP %{http_code} em %{time_total}s\n" "$URL" \
+            || echo "IPv4 falhou"
+          echo "--- forca IPv6 ---"
+          curl -6 -sS -o /dev/null --max-time 15 -w "HTTP %{http_code} em %{time_total}s\n" "$URL" \
+            || echo "IPv6 falhou"
+          echo "--- pai do dominio ---"
+          curl -sS -o /dev/null --max-time 20 -w "HTTP %{http_code}\n" "https://www.susep.gov.br" \
+            || echo "www.susep.gov.br falhou"
 
       - name: Testes offline
         working-directory: automacao
