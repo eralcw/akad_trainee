@@ -2,7 +2,8 @@
 # Uso (dentro da pasta automacao):
 #   .\atualizar_local.ps1                 coleta o que falta + processa + publica
 #   .\atualizar_local.ps1 -Forcar         rebaixa todas as 84 consultas (demora)
-#   .\atualizar_local.ps1 -Periodo 202607 202609 -Lobs Garantia
+#   .\atualizar_local.ps1 -PeriodoIni 202607 -PeriodoFim 202609 -Lobs Garantia
+#   .\atualizar_local.ps1 -PeriodoIni 202607 -PeriodoFim 202609 -Lobs Garantia -SemPush
 #   .\atualizar_local.ps1 -SemPush         so coleta e processa, nao envia ao GitHub
 param(
     [switch]$Forcar,
@@ -36,17 +37,23 @@ if ($code -ne 0) { Write-Host "Pipeline terminou com codigo $code (veja as linha
 
 if ($SemPush) { Write-Host ">> -SemPush: nada foi enviado ao GitHub."; exit $code }
 
-# Publica o que foi gerado
-& git -c gc.auto=0 add data/raw data/atualizacoes data/snapshots data/runs 2>$null
-& git -c gc.auto=0 diff --cached --quiet
-if ($LASTEXITCODE -ne 0) {
-    $stamp = Get-Date -Format "yyyy-MM-dd HH:mm"
-    & git -c gc.auto=0 commit -m "dados: atualizacao local $stamp"
-    & git -c gc.auto=0 pull --no-rebase --autostash origin main
-    & git -c gc.auto=0 push origin main
-    if ($LASTEXITCODE -eq 0) { Write-Host ">> publicado no GitHub. O app atualiza em ~1 minuto." -ForegroundColor Green }
-    else { Write-Host ">> push falhou; resolva o git e rode git push manualmente." -ForegroundColor Yellow }
-} else {
-    Write-Host ">> nada novo para commitar."
+# Publica o que foi gerado. O git roda da raiz do repositorio (pasta pai de automacao).
+Push-Location ..
+try {
+    $ErrorActionPreference = "Continue"
+    & git -c gc.auto=0 add data/raw data/atualizacoes data/snapshots data/runs 2>$null
+    & git -c gc.auto=0 diff --cached --quiet 2>$null
+    if ($LASTEXITCODE -ne 0) {
+        $stamp = Get-Date -Format "yyyy-MM-dd HH:mm"
+        & git -c gc.auto=0 commit -m "dados: atualizacao local $stamp"
+        & git -c gc.auto=0 pull --no-rebase --autostash origin main
+        & git -c gc.auto=0 push origin main
+        if ($LASTEXITCODE -eq 0) { Write-Host ">> publicado no GitHub. O app atualiza em ~1 minuto." -ForegroundColor Green }
+        else { Write-Host ">> push falhou; resolva o git e rode git push manualmente." -ForegroundColor Yellow }
+    } else {
+        Write-Host ">> nada novo para commitar."
+    }
+} finally {
+    Pop-Location
 }
 exit $code
